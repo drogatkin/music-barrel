@@ -1,6 +1,6 @@
 function playControl(c,oncompl) {
 	makeGenericAjaxCall('Player', 'cmd=' + c, true, function(res) {
-		if (oncompl) {
+		if (oncompl && typeof oncompl === 'function') {
 			if (res)
 				oncompl(res);
 		}
