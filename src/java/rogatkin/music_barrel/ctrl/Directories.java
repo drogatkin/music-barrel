@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 
 import rogatkin.music_barrel.model.MBModel;
 import rogatkin.music_barrel.model.mb_accnt;
@@ -83,7 +84,14 @@ public class Directories extends Gadget<Collection<MusicPath>, MBModel> {
 				} catch (Exception e) {
 					log("", e);
 				}
-				Collections.sort(result);
+				result.sort(new Comparator<MusicPath>() {
+                    @Override
+                    public int compare(MusicPath s1, MusicPath s2) {
+                        String n1 = trimPrefix(s1.getFileName(), "The ");
+                        String n2 = trimPrefix(s2.getFileName(), "The ");
+                        return n1.compareTo(n2);
+                    }
+                });
 				cp = cp.getParent();
 			}
 			
@@ -101,4 +109,14 @@ public class Directories extends Gadget<Collection<MusicPath>, MBModel> {
 			result.add(new MusicPath(cp));
 		return result;
 	}
+	
+	public static String trimPrefix(String input, String prefix) {
+        if (input == null || prefix == null) {
+            return input; // Return as-is if null
+        }
+        if (input.startsWith(prefix)) {
+            return input.substring(prefix.length());
+        }
+        return input; // No change if prefix not found at start
+    }
 }
